@@ -11,15 +11,29 @@
 - `assets/style.css` — 共享样式（移动优先、响应式）
 - `assets/icon.png` — App 图标，**从 `ios-listo/Resources/Assets.xcassets/AppIcon.appiconset/icon.png` 原样复制**，SHA256 一致。禁止重新生成或替换。
 
+## 联系邮箱
+
+已填入真实邮箱 `yctou2026@163.com`（4 个页面正文与页脚均已替换）。
+
 ## 提审前必须替换的占位项
 
 每个 HTML 文件顶部均有 `PLACEHOLDERS TO REPLACE BEFORE SUBMISSION` 注释列出：
 
 - App Store 下载链接：`https://apps.apple.com/`
-- 联系邮箱：`support@listo.example`
 - 隐私政策 / 条款生效日期：`December 14, 2026`
 
-替换后需同步 `ios-listo/Resources/Config.plist` 的 `privacyURL` / `termsURL`，使其指向本站点实际的隐私政策与条款页面 URL（当前仍为 `example.com` 占位）。
+## 部署地址（已生效）
+
+站点部署于 `https://zhaoshaodan.github.io/listo/`，四个页面均可访问：
+
+- 首页 `https://zhaoshaodan.github.io/listo/`
+- 隐私政策 `https://zhaoshaodan.github.io/listo/privacy.html`
+- 使用条款 `https://zhaoshaodan.github.io/listo/terms.html`
+- 技术支持 `https://zhaoshaodan.github.io/listo/support.html`
+
+`ios-listo/Resources/Config.plist` 的 `privacyURL` / `termsURL` 已指向上述真实地址（2026-12-14）。
+
+> ⚠️ 线上当前仍是旧版本（占位邮箱 `support@listo.example`、旧的 "completely offline" 表述）。本地文件已修复，需将本目录最新内容重新推送到 GitHub Pages 仓库，线上才会同步。
 
 ## 内容口径
 
