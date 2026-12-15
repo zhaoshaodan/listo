@@ -1,0 +1,71 @@
+/* Listo — 语言切换器专用样式（独立文件，绝不修改 assets/style.css）
+   复用 style.css :root 中已定义的 CSS 变量；每个变量都带 fallback，
+   防止 i18n.css 被单独引用时样式失效。 */
+
+/* ---------- FOUC 防护（架构 §7.4）----------
+   <head> 内联脚本在非英文目标语言解析完成前给 <html> 加 data-lang-pending，
+   这里隐藏正文；i18n.js 完成 applyLang 后移除该属性恢复显示。
+   内联脚本的 1 秒 setTimeout 是兜底：即使 i18n.js 加载失败也不会白屏。
+   无 JS 时内联脚本不执行 → 无该属性 → 英文正常显示。 */
+html[data-lang-pending] body { visibility: hidden; }
+
+/* ---------- 切换器容器 ---------- */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex: 0 0 auto;
+  padding: 3px;
+  background: var(--card-bg, #FFFFFF);
+  border: 1px solid var(--border, #F1E4DE);
+  border-radius: 999px;
+  box-shadow: 0 2px 8px rgba(45, 49, 66, 0.05);
+}
+
+/* ---------- 三枚语言按钮 ---------- */
+.lang-btn {
+  -webkit-appearance: none;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #6B7280);
+  font-family: var(--font, inherit);
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+  white-space: nowrap;
+}
+.lang-btn:hover {
+  background: var(--brand-primary-light, #FFE3DE);
+  color: var(--brand-primary-dark, #E84A36);
+}
+
+/* 当前语言：i18n.js 同步写 aria-pressed="true" / aria-current="true" / .is-active */
+.lang-btn.is-active,
+.lang-btn[aria-pressed="true"],
+.lang-btn[aria-current="true"] {
+  background: var(--brand-primary, #FF6B5A);
+  color: #FFFFFF;
+}
+.lang-btn.is-active:hover,
+.lang-btn[aria-pressed="true"]:hover,
+.lang-btn[aria-current="true"]:hover {
+  background: var(--brand-primary-dark, #E84A36);
+  color: #FFFFFF;
+}
+
+/* 键盘焦点可见（与 style.css 的 a/button:focus-visible 口径一致） */
+.lang-btn:focus-visible {
+  outline: 3px solid var(--accent, #FFD166);
+  outline-offset: 2px;
+}
+
+/* ---------- 移动端适配 ---------- */
+@media (max-width: 640px) {
+  .lang-switch { padding: 2px; }
+  .lang-btn { padding: 6px 8px; font-size: 0.75rem; }
+}
